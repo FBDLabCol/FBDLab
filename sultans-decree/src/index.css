@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-imperial-red: #C8102E;
+  --color-imperial-red-hover: #A00D25;
+  --color-ottoman-black: #1A1A1A;
+  --color-ottoman-dark: #121212;
+  --color-ottoman-gold: #D4A843;
+  --color-ottoman-gold-hover: #B88E32;
+  --color-ottoman-cream: #F4EAD4;
+  --color-ottoman-parchment: #FDF9F0;
+  --color-ottoman-emerald: #0F5257;
+  
+  --font-serif: "Playfair Display", "Cinzel", serif;
+  --font-display: "Cinzel", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #121212;
+  border-left: 1px solid #D4A843;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8102E;
+  border: 1px solid #D4A843;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A00D25;
+}
+
+/* Base style overrides */
+body {
+  background-color: #121212;
+  color: #F4EAD4;
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Elegant calligraphic and ornamental classes */
+.ornate-border {
+  border: 2px solid #D4A843;
+  position: relative;
+  background-clip: padding-box;
+}
+
+.ornate-border::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border: 1px solid rgba(212, 168, 67, 0.4);
+  pointer-events: none;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #D4A843 0%, #F4EAD4 50%, #B88E32 100%);
+}
+
+.gold-text-glow {
+  text-shadow: 0 0 10px rgba(212, 168, 67, 0.5);
+}
+
+.red-text-glow {
+  text-shadow: 0 0 10px rgba(200, 16, 46, 0.6);
+}
+
+/* Custom card animations */
+@keyframes fermanFlip {
+  0% {
+    transform: rotateY(-180deg) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.ferman-appear {
+  animation: fermanFlip 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  perspective: 1000px;
+}
+
+@keyframes goldShine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shine-effect {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 200% 100%;
+  animation: goldShine 3s infinite linear;
+}
